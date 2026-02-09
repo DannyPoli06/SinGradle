@@ -1,6 +1,10 @@
 package service;
 
 import dao.HojaVidaDAO;
+import model.HojaVida;
+
+import java.sql.SQLException;
+import java.util.List;
 
 public class HojaVidaService {
 
@@ -35,4 +39,9 @@ public class HojaVidaService {
 
         hojaVidaDAO.guardarHojaVida(hv);
     }
+
+    public List<HojaVida> listarTodos() throws SQLException {
+        return hojaVidaDAO.listarTodos();
+    }
+
 }

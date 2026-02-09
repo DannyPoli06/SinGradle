@@ -5,7 +5,10 @@ import model.HojaVida;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class HojaVidaDAO {
 
@@ -36,5 +39,33 @@ public class HojaVidaDAO {
             System.out.println("Hoja de vida guardada correctamente");
         }
     }
+
+    public List<HojaVida> listarTodos() throws SQLException {
+
+        List<HojaVida> lista = new ArrayList<>();
+
+        String sql = "SELECT * FROM hoja_vida";
+
+        try (Connection conn = databaseConfig.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                HojaVida hv = new HojaVida(
+                        rs.getString("nombre"),
+                        rs.getString("cedula"),
+                        rs.getInt("edad"),
+                        rs.getString("fecha_nacimiento"),
+                        rs.getString("estado_civil"),
+                        rs.getString("ciudad")
+                );
+
+                lista.add(hv);
+            }
+        }
+
+        return lista;
+    }
+
 
 }

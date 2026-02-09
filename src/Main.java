@@ -1,4 +1,5 @@
 import view.FrmHojaVida;
+import view.FrmMenu;
 
 import javax.swing.*;
 
@@ -10,7 +11,7 @@ public class Main {
             @Override
             public void run() {
                 // Crear y mostrar la ventana de la Hoja de Vida
-                FrmHojaVida frm = new FrmHojaVida();
+                FrmMenu frm = new FrmMenu();
                 frm.setVisible(true);
             }
         });

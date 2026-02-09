@@ -5,7 +5,6 @@ import controller.HojaVidaController;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
 
 public class FrmHojaVida extends JFrame {
     private JPanel panelPrincipal;
@@ -17,6 +16,7 @@ public class FrmHojaVida extends JFrame {
     private JTextField txtCiudad;
     private JButton LIMPIARButton;
     private JButton GUARDARButton;
+    private JButton regresarAlMenuButton;
 
     public FrmHojaVida() {
         setContentPane(panelPrincipal);
@@ -71,6 +71,13 @@ public class FrmHojaVida extends JFrame {
             }
         });
 
+        regresarAlMenuButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new FrmMenu().setVisible(true);
+            }
+        });
     }
 
     public void validaciones() throws Exception {

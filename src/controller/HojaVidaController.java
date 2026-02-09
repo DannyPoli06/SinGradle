@@ -1,6 +1,10 @@
 package controller;
 
+import model.HojaVida;
 import service.HojaVidaService;
+
+import java.sql.SQLException;
+import java.util.List;
 
 public class HojaVidaController {
 
@@ -19,5 +23,9 @@ public class HojaVidaController {
         } catch (Exception e) {
             System.err.println("Error al guardar la hoja de vida: " + e.getMessage());
         }
+    }
+
+    public List<HojaVida> listarTodos() throws Exception {
+        return hojaVidaService.listarTodos();
     }
 }
